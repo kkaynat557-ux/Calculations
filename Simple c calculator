@@ -1,0 +1,90 @@
+#include <stdio.h>
+
+static void clear_input_buffer(void) {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+        /* Discard invalid or leftover characters */
+    }
+}
+
+int main(void) {
+    char operator;
+    double num1, num2, result;
+    char choice = 'y';
+
+    printf("=== C Command-Line Calculator ===\n");
+
+    while (choice == 'y' || choice == 'Y') {
+        printf("\nEnter first number: ");
+        if (scanf("%lf", &num1) != 1) {
+            printf("Error: Invalid number input.\n");
+            clear_input_buffer();
+            continue;
+        }
+
+        printf("Enter an operator (+, -, *, /, %%): ");
+        if (scanf(" %c", &operator) != 1) {
+            printf("Error: Invalid operator input.\n");
+            clear_input_buffer();
+            continue;
+        }
+
+        printf("Enter second number: ");
+        if (scanf("%lf", &num2) != 1) {
+            printf("Error: Invalid number input.\n");
+            clear_input_buffer();
+            continue;
+        }
+
+        switch (operator) {
+            case '+':
+                result = num1 + num2;
+                printf("Result: %.4lf + %.4lf = %.4lf\n", num1, num2, result);
+                break;
+
+            case '-':
+                result = num1 - num2;
+                printf("Result: %.4lf - %.4lf = %.4lf\n", num1, num2, result);
+                break;
+
+            case '*':
+                result = num1 * num2;
+                printf("Result: %.4lf * %.4lf = %.4lf\n", num1, num2, result);
+                break;
+
+            case '/':
+                if (num2 == 0.0) {
+                    printf("Error: Division by zero is not allowed.\n");
+                } else {
+                    result = num1 / num2;
+                    printf("Result: %.4lf / %.4lf = %.4lf\n", num1, num2, result);
+                }
+                break;
+
+            case '%': {
+                long long int_num1 = (long long)num1;
+                long long int_num2 = (long long)num2;
+                if (int_num2 == 0) {
+                    printf("Error: Modulo by zero is not allowed.\n");
+                } else {
+                    long long mod_result = int_num1 % int_num2;
+                    printf("Result: %lld %% %lld = %lld\n", int_num1, int_num2, mod_result);
+                }
+                break;
+            }
+
+            default:
+                printf("Error: Unsupported operator '%c'.\n", operator);
+                break;
+        }
+
+        printf("\nDo another calculation? (y/n): ");
+        if (scanf(" %c", &choice) != 1) {
+            break;
+        }
+        clear_input_buffer();
+    }
+
+    printf("Goodbye!\n");
+    return 0;
+}
